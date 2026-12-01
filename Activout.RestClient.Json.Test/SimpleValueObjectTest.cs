@@ -25,6 +25,9 @@ public interface IValueObjectClient
 {
     Task<ApiData> GetData();
 
+    [Get("value")]
+    Task<MySimpleValueObject> GetValue();
+
     [Post]
     Task SetData(ApiData wrapper);
 }
@@ -35,6 +38,16 @@ public class SimpleValueObjectTest
 
     private readonly IRestClientFactory _restClientFactory = new RestClientFactory();
     private readonly MockHttpMessageHandler _mockHttp = new();
+
+    [Fact]
+    public async Task TestRootStringLiteralToValueObject()
+    {
+        _mockHttp.Expect(BaseUri + "value").Respond("application/json", "\"foobar\"");
+
+        var result = await CreateClient().GetValue();
+
+        Assert.Equal("foobar", result.Value);
+    }
 
     [Fact]
     public async Task TestSimpleValueObjectSerialization()
