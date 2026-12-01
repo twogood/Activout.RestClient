@@ -37,6 +37,9 @@ namespace Activout.RestClient.Newtonsoft.Json.Test
     {
         Stuff GetStuff();
 
+        [Get("value")]
+        Task<MySimpleValueObject> GetValue();
+
         [Post]
         Task SetStuff(Stuff wrapper);
     }
@@ -47,6 +50,16 @@ namespace Activout.RestClient.Newtonsoft.Json.Test
 
         private readonly IRestClientFactory _restClientFactory = new RestClientFactory();
         private readonly MockHttpMessageHandler _mockHttp = new();
+
+        [Fact]
+        public async Task TestRootStringLiteralToValueObject()
+        {
+            _mockHttp.Expect(BaseUri + "value").Respond("application/json", "\"foobar\"");
+
+            var result = await CreateClient().GetValue();
+
+            Assert.Equal("foobar", result.Value);
+        }
 
         [Fact]
         public async Task TestSimpleValueObjectSerialization()
