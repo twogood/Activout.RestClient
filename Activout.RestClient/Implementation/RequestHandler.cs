@@ -461,6 +461,14 @@ internal class RequestHandler
                 shouldDisposeResponse = false;
                 data = response.Content;
             }
+            else if (type == typeof(string)) // raw body, whatever the Content-Type
+            {
+                data = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+            }
+            else if (type == typeof(byte[]))
+            {
+                data = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+            }
             else
             {
                 data = await Deserialize(request, response, type).ConfigureAwait(false);
