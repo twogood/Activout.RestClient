@@ -1,5 +1,10 @@
 # Activout Rest Client
 
+> [!WARNING]
+> **Deprecated.** Activout.RestClient is deprecated and will not be maintained after **2027-12-31**.
+> Please plan to move to another REST client library, such as [Refit](https://github.com/reactiveui/refit),
+> before then.
+
 Create a REST(ish) API client only by defining the C# interface you want.
 
 *Shamelessly inspired by [Rest Client for MicroProfile](https://github.com/eclipse/microprofile-rest-client).* 

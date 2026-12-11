@@ -8,7 +8,7 @@
         <WarningsNotAsErrors>CS0618;CS0619</WarningsNotAsErrors>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <Title>Activout Rest Client - XML Support</Title>
-        <Description>XML Support for Activout.RestClient.</Description>
+        <Description>DEPRECATED: unmaintained after 2027-12-31. XML Support for Activout.RestClient.</Description>
         <PackageTags>rest;xml;serialization;dotnet</PackageTags>
     </PropertyGroup>
 

@@ -1,5 +1,10 @@
 # Activout.RestClient.Newtonsoft.Json
 
+> [!WARNING]
+> **Deprecated.** Activout.RestClient is deprecated and will not be maintained after **2027-12-31**.
+> Please plan to move to another REST client library, such as [Refit](https://github.com/reactiveui/refit),
+> before then.
+
 This project is an extension to [Activout.RestClient](https://www.nuget.org/packages/Activout.RestClient/). 
 
 It provides support for JSON serialization and deserialization via Newtonsoft.Json.
