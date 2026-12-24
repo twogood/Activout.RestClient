@@ -12,7 +12,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="MartinCostello.Logging.XUnit.v3" Version="0.7.1" />
+        <PackageReference Include="MartinCostello.Logging.XUnit.v3" Version="0.7.2" />
         <PackageReference Include="RichardSzalay.MockHttp" Version="7.1.0" />
         <PackageReference Include="xunit.v3" Version="4.0.4" />
         <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
